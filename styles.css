@@ -147,6 +147,28 @@ a { color: inherit; }
 }
 @keyframes slide { to { transform: translateX(calc(-100% + 100vw)); } }
 
+/* AI and automation */
+.ai-grid { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: auto auto; gap: 20px; }
+.ai-lead, .ai-card { padding: 32px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; transition: border-color 150ms var(--ease); }
+.ai-lead { grid-row: span 2; display: flex; flex-direction: column; }
+.ai-lead:hover, .ai-card:hover { border-color: var(--line-2); }
+.ai-fig { margin-top: auto; padding-top: 48px; font: 500 clamp(64px, 8vw, 128px)/0.9 var(--display); letter-spacing: -0.05em; color: var(--lime); font-variant-numeric: tabular-nums; }
+.ai-lead h3 { margin-top: 24px; font: 500 21px/1.3 var(--sans); }
+.ai-card h3 { margin-top: 24px; font: 500 19px/1.3 var(--sans); }
+.ai-lead p:not(.case-n):not(.ai-fig), .ai-card p:not(.case-n) { margin-top: 12px; font-size: 15px; color: var(--text-2); max-width: 36rem; }
+.ai-sub { margin-top: 88px; font: 400 13px/1.5 var(--mono); color: var(--muted); }
+.auto-row { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 20px; border-top: 1px solid var(--line-2); }
+.auto-row li { padding: 28px 28px 8px 0; }
+.auto-row li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+.auto-fig { font: 500 clamp(28px, 2.6vw, 40px)/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.auto-row p:not(.auto-fig) { margin-top: 16px; font-size: 14px; color: var(--text-2); }
+.protocol { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 88px; padding-top: 36px; }
+.protocol::before { content: ""; position: absolute; left: 6px; right: 0; top: 6px; height: 1px; background: var(--line-2); }
+.protocol li { position: relative; }
+.node { position: absolute; top: -36px; left: 0; width: 13px; height: 13px; border: 2px solid var(--lime); background: var(--bg); border-radius: 50%; }
+.protocol h3 { margin-top: 12px; font: 500 17px/1.3 var(--sans); }
+.protocol p:not(.case-n) { margin-top: 8px; font-size: 14px; color: var(--text-2); max-width: 22rem; }
+
 /* Experience accordion */
 .jobs { border-top: 1px solid var(--line-2); }
 .job { border-bottom: 1px solid var(--line-2); }
@@ -233,6 +255,10 @@ a { color: inherit; }
   .projects li { grid-template-columns: 48px 1fr; }
   .projects p, .p-stack { grid-column: 2; text-align: left; }
   .more { grid-template-columns: repeat(2, 1fr); }
+  .ai-grid { grid-template-columns: 1fr; }
+  .ai-lead { grid-row: auto; }
+  .auto-row { grid-template-columns: repeat(2, 1fr); }
+  .auto-row li:nth-child(3) { padding-left: 0; border-left: 0; }
 }
 
 @media (max-width: 900px) {
@@ -241,7 +267,6 @@ a { color: inherit; }
 
 @media (max-width: 720px) {
   :root { --pad: 20px; }
-  .nav-links { display: none; } /* shortcut: section links hidden on phones, the page scrolls in order; add a menu if sections grow */
   .nav-inner { gap: 16px; }
   .meta { flex-direction: column; gap: 4px; }
   .meta span + span::before { content: none; }
@@ -258,6 +283,14 @@ a { color: inherit; }
   .note { text-align: left; }
   .case { min-height: 420px; padding: 24px; }
   .more { grid-template-columns: 1fr; gap: 28px; margin-top: 48px; }
+  .ai-lead, .ai-card { padding: 24px; }
+  .auto-row { grid-template-columns: 1fr; }
+  .auto-row li, .auto-row li + li { padding: 20px 0; border-left: 0; border-top: 1px solid var(--line); }
+  .auto-row li:first-child { border-top: 0; }
+  .protocol { grid-template-columns: 1fr; gap: 28px; padding: 0 0 0 32px; }
+  .protocol::before { left: 6px; right: auto; top: 6px; bottom: 0; width: 1px; height: auto; }
+  .node { top: 2px; left: -32px; }
+  .ai-sub, .protocol { margin-top: 64px; }
   .creds li { flex-direction: column; gap: 4px; }
   .creds li span:last-child { text-align: left; }
   .contact { padding-top: 80px; }
@@ -269,3 +302,6 @@ a { color: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .progress { display: none; }
 }
+
+/* shortcut: section links hidden below 860px (six links no longer fit beside the name), the page scrolls in order; add a menu if sections grow */
+@media (max-width: 860px) { .nav-links { display: none; } }
