@@ -23,8 +23,10 @@ function layout() {
   // Phones: the core sits in the space right of the label column
   const core = vertical ? { x: (lx + W) / 2, y: 0.56 * H } : pt(0.5, 0.5);
   const srcs = SOURCES.map((name, i) => ({ name, x: vertical ? lx : Math.max(0.14 * W, lx), y: (vertical ? spread(5, i, 0.03, 0.4) : spread(5, i, 0.08, 0.92)) * H }));
-  const outs = OUTPUTS.map((name, i) => ({ name, ...(vertical ? pt(spread(3, i, 0.08, 0.92), 0.82) : pt(0.8, spread(3, i, 0.2, 0.8))) }));
-  const leaders = vertical ? pt(0.5, 0.96) : pt(0.94, 0.5);
+  const leaders = vertical ? pt(0.5, 0.96) : { x: Math.min(0.94 * W, W - 52), y: 0.5 * H }; // room for its label
+  // Outputs keep a clear gap before the leaders node on narrow canvases
+  const ox = Math.min(0.8 * W, leaders.x - 110);
+  const outs = OUTPUTS.map((name, i) => ({ name, ...(vertical ? pt(spread(3, i, 0.08, 0.92), 0.82) : { x: ox, y: spread(3, i, 0.2, 0.8) * H }) }));
   // dir: 'h' curves leave and enter sideways, 'v' curves leave and enter top to bottom
   const out = vertical ? 'v' : 'h';
   paths = [
