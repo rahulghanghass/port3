@@ -226,7 +226,7 @@ a { color: inherit; }
 .creds li span:last-child { font: 400 13px/1.6 var(--mono); color: var(--muted); text-align: right; }
 
 /* Contact: the one lime surface */
-.contact { background: var(--lime); color: var(--lime-ink); padding: 112px 0 40px; }
+.contact { background: var(--lime); color: var(--lime-ink); padding: 112px 0 40px; scroll-margin-top: -72px; }
 .meta-dark { color: rgba(10, 11, 16, 0.7); }
 .meta-dark span + span::before { color: rgba(10, 11, 16, 0.3); }
 .giant { margin-top: 24px; font: 500 clamp(64px, 14vw, 220px)/0.9 var(--display); letter-spacing: -0.06em; }
@@ -316,7 +316,7 @@ a { color: inherit; }
   .ai-sub, .protocol { margin-top: 64px; }
   .creds li { flex-direction: column; gap: 4px; }
   .creds li span:last-child { text-align: left; }
-  .contact { padding-top: 80px; }
+  .contact { padding-top: 80px; scroll-margin-top: -40px; }
   .foot { flex-direction: column; gap: 8px; margin-top: 72px; }
 }
 

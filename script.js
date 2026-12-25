@@ -115,8 +115,9 @@ function tick() {
   requestAnimationFrame(tick);
 }
 
+if (ctx) {
 layout(); draw();
-if (!reduce) {
+if (!reduce && 'IntersectionObserver' in window) {
   // Animate only while the canvas is on screen
   new IntersectionObserver(([e]) => {
     const was = running; running = e.isIntersecting;
@@ -126,10 +127,11 @@ if (!reduce) {
 let resizeTimer;
 addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { layout(); draw(); }, 120); });
 document.fonts?.ready.then(() => { layout(); draw(); }); // re-measure labels once the mono font is in
+}
 
 // ---- Stats: count up once when the band comes into view
 const fmt = (v, dec) => v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-if (!reduce) {
+if (!reduce && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
     io.unobserve(e.target);
@@ -142,7 +144,12 @@ if (!reduce) {
     };
     requestAnimationFrame(step);
   }), { threshold: 0.6 });
-  document.querySelectorAll('[data-count]').forEach((el) => io.observe(el));
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) return;
+    el.textContent = (el.dataset.prefix || '') + fmt(0, +el.dataset.dec || 0) + (el.dataset.suffix || '');
+    io.observe(el);
+  });
 }
 
 // ---- Copy email
@@ -151,7 +158,8 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
   try {
     await navigator.clipboard.writeText(btn.dataset.copy);
     note.textContent = 'Copied';
+    clearTimeout(note.timer); note.timer = setTimeout(() => { note.textContent = ''; }, 2500);
   } catch {
-    note.textContent = btn.dataset.copy; // clipboard blocked: show it so it can be copied by hand
+    clearTimeout(note.timer); note.textContent = btn.dataset.copy; // clipboard blocked: show it so it can be copied by hand
   }
 }));
